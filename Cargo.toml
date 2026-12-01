@@ -1,0 +1,19 @@
+[package]
+name = "messenger"
+version = "0.1.0"
+description = "Helm plugin: Messenger with unread chats and the chat panel"
+license = "GPL-3.0-only"
+edition = "2024"
+
+[[bin]]
+name = "helm-messenger"
+path = "src/main.rs"
+
+[dependencies]
+helm-web = { path = "../../sdk/helm-web" }
+
+# Built on its own inside helm-taskbar\plugins\<id>, not as part of the taskbar workspace.
+[workspace]
+
+[profile.release]
+strip = true

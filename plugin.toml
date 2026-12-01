@@ -1,0 +1,38 @@
+id = "messenger"
+command = "helm-messenger.exe"
+name = "Messenger"
+version = "0.1.0"
+description = "Facebook Messenger: unread chats in the bar, chats opened in the popup panel."
+instances = "single"
+default_group = "personal"
+
+[[default_instance]]
+id = "messenger"
+name = "Messenger"
+settings = { url = "https://www.messenger.com/" }
+
+[[settings]]
+title = "Messenger"
+
+[[settings.fields]]
+key = "stale_hours"
+label = "Ignore old reaction-only unreads (hours)"
+help = "Chats whose only unread activity is a reaction older than this don't count; 0 counts them all."
+type = "number"
+min = 0
+max = 720
+step = 1
+default = 24
+
+[[instance_fields]]
+key = "url"
+label = "Address"
+type = "url"
+default = "https://www.messenger.com/"
+
+[[instance_fields]]
+key = "profile"
+label = "Browser profile"
+help = "Instances that share a profile share their logins."
+type = "text"
+default = "main"
